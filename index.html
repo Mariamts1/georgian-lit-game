@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>ქართული ლიტერატურა VII — ინტერაქტიული საგანმანათლებლო თამაში</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker palette) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --tertiary-soft: #dff4fc;
+      --secondary-soft: #efe6fa;
+      --primary-soft: #fde6f3;
+      --error: #c53030;
+      --error-soft: #fdeaea;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #137a4b;
+      --positive-soft: #e3f7ec;
+      --warning: #b86200;
+      --warning-soft: #fff3df;
+      --gold: #f59e0b;
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Georgian first per non-Latin guidelines) */
+      --font-headline: 'Noto Sans Georgian', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans Georgian', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans Georgian', 'DM Sans', sans-serif;
+
+      /* Type scale (Tool / Game scale) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 1.125rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (tinted colorful shadows, no grey shadows) */
+      --shadow-pink: 0 6px 20px rgb(194 32 127 / 0.16);
+      --shadow-pink-deep: 0 10px 28px rgb(194 32 127 / 0.28);
+      --shadow-grape: 0 6px 20px rgb(124 82 170 / 0.18);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.28);
+      --shadow-sky: 0 6px 20px rgb(0 150 204 / 0.18);
+      --shadow-positive: 0 6px 18px rgb(19 122 75 / 0.16);
+      --pop-scale: scale(1.025);
+      --lift: translateY(-4px);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-pink);
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .brand-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      min-height: 44px;
+    }
+    .stat-pill--accent {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .stat-pill--grape {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    /* Sticker Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--primary-soft); }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card--lg {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .card--sky { box-shadow: var(--shadow-sky); }
+    .card--grape { box-shadow: var(--shadow-grape); }
+
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .hero-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      align-self: flex-start;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-desc {
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    /* Name Form */
+    .name-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .pill-input {
+      flex: 1 1 180px;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .inline-msg {
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+    .inline-msg--ok { color: var(--positive); }
+    .inline-msg--err { color: var(--error); }
+
+    /* Progress & Badges Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-tile:nth-child(3n+1) { box-shadow: var(--shadow-pink); }
+    .metric-tile:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .metric-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.85rem);
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .metric-tile:nth-child(3n+3) .metric-value { color: var(--secondary); }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Badges Grid */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .badge-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      opacity: 0.72;
+      transition: transform var(--dur-short) var(--ease-bounce), opacity var(--dur-short) var(--ease-out);
+    }
+    .badge-card.earned {
+      opacity: 1;
+      box-shadow: var(--shadow-pink);
+    }
+    .badge-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .badge-card.earned .badge-icon {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .badge-name {
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .badge-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .badge-status {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .badge-card.earned .badge-status {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* Stages Grid */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .stage-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stage-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .stage-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .stage-card:hover { transform: var(--lift); }
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .stage-num {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .stage-card:nth-child(3n+1) .stage-num {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .stars-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--outline-variant);
+    }
+    .star-filled { color: var(--gold); }
+    .stage-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+    }
+    .stage-type-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .stage-desc {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+    .stage-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .stage-score-txt {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Stage Play View */
+    .play-shell {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .play-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .play-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .q-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .q-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .q-source {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .q-context-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .blank-slot {
+      display: inline-block;
+      min-width: 110px;
+      padding: 2px var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 2px dashed var(--primary);
+      color: var(--primary);
+      text-align: center;
+      font-weight: 800;
+    }
+    .blank-slot.filled {
+      border-style: solid;
+      background: var(--primary-soft);
+    }
+
+    /* Answer Options */
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .options-grid--2col {
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container);
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-grape);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Word-bank / Pill options for Stage 3 */
+    .pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .pill-choice {
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 46px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .pill-choice:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+    }
+    .pill-choice.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .pill-choice.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+    .feedback-box--ok {
+      background: var(--positive-soft);
+      color: var(--on-surface);
+    }
+    .feedback-box--err {
+      background: var(--error-soft);
+      color: var(--on-surface);
+    }
+    .feedback-title {
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .feedback-box--ok .feedback-title { color: var(--positive); }
+    .feedback-box--err .feedback-title { color: var(--error); }
+    .play-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Stage Summary & Mistake Review & Teacher Guide */
+    .center-card {
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+    .big-stars {
+      display: inline-flex;
+      gap: var(--space-sm);
+    }
+    .review-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .review-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .review-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .ans-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .ans-tag {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ans-tag--wrong { background: var(--error-soft); color: var(--error); }
+    .ans-tag--right { background: var(--positive-soft); color: var(--positive); }
+
+    /* Tabs for Teacher Guide */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-lg);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Certificate */
+    .certificate-frame {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-xl);
+      box-shadow: var(--shadow-pink-deep);
+      border: 6px solid var(--primary-container);
+      position: relative;
+      display: grid;
+      gap: var(--space-lg);
+      text-align: center;
+      justify-items: center;
+    }
+    .cert-ribbon {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--label-size);
+    }
+    .cert-student {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.35rem);
+      color: var(--primary);
+      padding-bottom: var(--space-xs);
+      border-bottom: 3px solid var(--primary-container);
+      min-width: 240px;
+    }
+    .cert-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+    .cert-stat-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .cert-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .cert-badge-pill {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Print rules for Certificate */
+    @media print {
+      body { background: var(--surface-container-low); }
+      .no-print { display: none !important; }
+      .app-shell { padding: 0; max-width: 100%; }
+      .certificate-frame { box-shadow: none; }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .card--lg, .question-card, .certificate-frame { padding: var(--space-lg); }
+      .topbar { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="topbar no-print">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ქართული ლიტერატურა VII</div>
+          <div class="brand-sub">ინტერაქტიული საგანმანათლებლო მოგზაურობა</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="stat-pill stat-pill--accent" id="top-score-pill">ქულა: 0 / 490</span>
+        <span class="stat-pill stat-pill--grape" id="top-stars-pill">ვარსკვლავი: 0 / 21</span>
+        <button type="button" class="btn btn-soft hidden" id="btn-home-top" onclick="goHome()">მთავარ გვერდზე დაბრუნება</button>
+        <button type="button" class="btn btn-ghost" onclick="openTeacherGuide()">მასწავლებლის გზამკვლევი</button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="view-home" class="no-print">
+      <div class="hero-grid">
+        <section class="card card--lg hero-panel">
+          <div>
+            <span class="kicker-pill">VII კლასის სახელმძღვანელო • 7 ეტაპი • 49 დავალება</span>
+            <h1 class="display-title" style="margin-top: var(--space-sm);">ლიტერატურული <em>თავგადასავალი</em></h1>
+            <p class="hero-desc" style="margin-top: var(--space-sm);">
+              შეამოწმე ცოდნა VII კლასის ქართული ლიტერატურის სამივე თავის მიხედვით: „სამშობლო, უპირველეს ყოვლისა!“, „ცოდნის გზაზე“ და „ადამიანის არჩევანი“. დააგროვე ქულები, მოიპოვე სამკერდე ნიშნები და მიიღე სახელობითი სერტიფიკატი.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="startNextIncomplete()">თამაშის დაწყება / გაგრძელება</button>
+            <button type="button" class="btn btn-secondary" onclick="openCertificate()">სერტიფიკატი</button>
+            <button type="button" class="btn btn-soft" onclick="openMistakeReview('all')">შეცდომების მიმოხილვა (<span id="mistake-count-home">0</span>)</button>
+          </div>
+        </section>
+
+        <section class="card card--lg card--grape name-card">
+          <div>
+            <h2 class="section-title">მოსწავლის პროფილი</h2>
+            <p style="color: var(--on-surface-variant); margin-top: var(--space-xs); font-size: var(--label-size);">
+              შეიყვანე შენი სახელი და გვარი სერტიფიკატისთვის. მონაცემები მუშავდება მხოლოდ ამ გვერდზე და არსად ინახება.
+            </p>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="student-name-input">მოსწავლის სახელი და გვარი</label>
+            <div class="input-row">
+              <input type="text" id="student-name-input" class="pill-input" maxlength="60" oninput="handleNameInput(this.value)">
+              <button type="button" class="btn btn-primary" onclick="confirmStudentName()">შეყვანა</button>
+            </div>
+            <div id="name-feedback-msg" class="inline-msg" aria-live="polite"></div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: var(--label-size); font-weight: 700; margin-bottom: var(--space-xs);">
+              <span>საერთო პროგრესი</span>
+              <span id="overall-progress-label">0 / 7 ეტაპი</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="overall-progress-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Summary Metrics -->
+      <section class="summary-strip" aria-label="შედეგების შეჯამება">
+        <div class="metric-tile">
+          <span class="metric-label">საერთო ქულა</span>
+          <span class="metric-value" id="sum-score">0 / 490</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">მოპოვებული ვარსკვლავები</span>
+          <span class="metric-value" id="sum-stars">0 / 21</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">გავლილი ეტაპები</span>
+          <span class="metric-value" id="sum-stages">0 / 7</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">სამკერდე ნიშნები</span>
+          <span class="metric-value" id="sum-badges">0 / 4</span>
+        </div>
+      </section>
+
+      <!-- Thematic Badges -->
+      <section style="display: grid; gap: var(--space-md);">
+        <div class="section-head">
+          <h2 class="section-title">თემატური სამკერდე ნიშნები</h2>
+        </div>
+        <div class="badges-grid" id="badges-container"></div>
+      </section>
+
+      <!-- 7 Stages Grid -->
+      <section style="display: grid; gap: var(--space-md);">
+        <div class="section-head">
+          <h2 class="section-title">7 სათამაშო ეტაპი</h2>
+          <button type="button" class="btn btn-ghost" onclick="openTeacherGuide()">პასუხების ბანკის ნახვა</button>
+        </div>
+        <div class="stages-grid" id="stages-container"></div>
+      </section>
+    </main>
+
+    <!-- STAGE PLAY VIEW -->
+    <section id="view-play" class="play-shell hidden no-print" aria-live="polite">
+      <div class="play-header">
+        <div class="play-meta">
+          <div>
+            <span class="q-pill" id="play-stage-pill">ეტაპი 1</span>
+            <h2 class="section-title" id="play-stage-title" style="margin-top: var(--space-xs);">სათაური</h2>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <span class="stat-pill stat-pill--accent" id="play-progress-pill">დავალება 1 / 7</span>
+            <span class="stat-pill stat-pill--grape" id="play-stage-score-pill">ქულა: 0</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="play-progress-bar" style="width: 14%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="question-container" class="question-card"></div>
+
+      <!-- Stage Completed Summary Card -->
+      <div id="stage-summary-container" class="card card--lg center-card hidden"></div>
+    </section>
+
+    <!-- MISTAKE REVIEW VIEW -->
+    <section id="view-review" class="play-shell hidden no-print">
+      <div class="card card--lg" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <div>
+          <span class="kicker-pill">სასწავლო უკუკავშირი</span>
+          <h2 class="section-title" style="margin-top: var(--space-xs);">შეცდომების მიმოხილვა</h2>
+          <p style="color: var(--on-surface-variant);" id="review-subtitle">აქ ნახავ მხოლოდ იმ კითხვებს, სადაც შეცდომა დაუშვი.</p>
+        </div>
+        <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+          <button type="button" class="btn btn-soft" onclick="goHome()">მთავარ გვერდზე დაბრუნება</button>
+        </div>
+      </div>
+      <div id="review-list" class="review-list"></div>
+    </section>
+
+    <!-- TEACHER GUIDE / ANSWER BANK VIEW -->
+    <section id="view-guide" class="play-shell hidden no-print" style="max-width: 1020px;">
+      <div class="card card--lg" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <div>
+          <span class="kicker-pill">49 დავალება • სრული ბაზა</span>
+          <h2 class="section-title" style="margin-top: var(--space-xs);">მასწავლებლის გზამკვლევი / პასუხების ბანკი</h2>
+          <p style="color: var(--on-surface-variant);">დაათვალიერე ყველა ეტაპის შეკითხვა, სწორი პასუხი და სახელმძღვანელოზე დაფუძნებული განმარტება.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="goHome()">მთავარ გვერდზე დაბრუნება</button>
+      </div>
+      <div class="tabs-bar" id="guide-tabs"></div>
+      <div id="guide-list" class="review-list"></div>
+    </section>
+
+    <!-- CERTIFICATE VIEW -->
+    <section id="view-certificate" class="play-shell hidden">
+      <div class="card no-print" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md);">
+        <div class="field-group" style="flex: 1 1 260px;">
+          <label class="field-label" for="cert-name-input">სახელი და გვარი სერტიფიკატზე</label>
+          <input type="text" id="cert-name-input" class="pill-input" maxlength="60" oninput="handleNameInput(this.value)">
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="downloadCertificatePng()">ჩამოტვირთვა (PNG)</button>
+          <button type="button" class="btn btn-secondary" onclick="printCertificate()">დაბეჭდვა</button>
+          <button type="button" class="btn btn-soft" onclick="goHome()">მთავარ გვერდზე დაბრუნება</button>
+        </div>
+      </div>
+
+      <article class="certificate-frame" id="certificate-card">
+        <span class="cert-ribbon">საგანმანათლებლო მიღწევის სერტიფიკატი</span>
+        <h2 class="display-title">ქართული ლიტერატურა <em>VII კლასი</em></h2>
+        <p style="color: var(--on-surface-variant); max-width: 52ch;">
+          წინამდებარე სერტიფიკატი ადასტურებს, რომ მოსწავლემ წარმატებით გაიარა VII კლასის ქართული ლიტერატურის ინტერაქტიული საგანმანათლებლო თამაში:
+        </p>
+        <div class="cert-student" id="cert-student-display">მოსწავლე</div>
+        <div class="cert-stats">
+          <div class="cert-stat-box">
+            <div class="metric-label">საბოლოო ქულა</div>
+            <div class="metric-value" id="cert-score-display">0 / 490</div>
+          </div>
+          <div class="cert-stat-box">
+            <div class="metric-label">ვარსკვლავები</div>
+            <div class="metric-value" id="cert-stars-display">0 / 21</div>
+          </div>
+          <div class="cert-stat-box">
+            <div class="metric-label">გავლილი ეტაპი</div>
+            <div class="metric-value" id="cert-stages-display">0 / 7</div>
+          </div>
+        </div>
+        <div>
+          <div class="metric-label" style="margin-bottom: var(--space-xs);">მოპოვებული სამკერდე ნიშნები</div>
+          <div class="cert-badges" id="cert-badges-display"></div>
+        </div>
+        <div style="font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 600;" id="cert-date-display"></div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    /* ================= DATA: 7 STAGES x 7 TASKS = 49 VERIFIED TASKS ================= */
+    const STAGES = [
+      {
+        id: 1,
+        title: `ტექსტის კვალდაკვალ`,
+        typeLabel: `მრავალარჩევანიანი კითხვები`,
+        description: `შეკითხვები ნაწარმოებების შინაარსზე, ავტორებსა და მთავარ სათქმელზე.`,
+        tasks: [
+          {
+            id: `1-1`,
+            mode: `mcq`,
+            source: `ნიკო ლორთქიფანიძე — „ლიტერატურული საღამო“`,
+            prompt: `რომელი მოწოდებით სრულდება ნიკო ლორთქიფანიძის ნაწარმოების „ლიტერატურული საღამო“ ყოველი აბზაცი?`,
+            options: [
+              `„მოუარეთ საქართველოს!“`,
+              `„სხვა საქართველო სად არი?“`,
+              `„მარად და ყველგან, საქართველოვ, მე ვარ შენთანა!“`,
+              `„ჩემი ხატია სამშობლო“`,
+            ],
+            correctIndex: 0,
+            explanation: `ნაწარმოების ყოველ აბზაცს — მყინვარის ხმას, ბაგრატის ტაძრის ნანგრევებს, შოთას, მდინარეებსა და წვიმის წვეთებს — აერთიანებს მთავარი მოწოდება (რეფრენი): „მოუარეთ საქართველოს!“.`
+          },
+          {
+            id: `1-2`,
+            mode: `mcq`,
+            source: `გალაკტიონ ტაბიძე — „გამარჯობა, აფხაზეთო, შენი!“`,
+            prompt: `რა სიტყვებით მიმართავს აფხაზეთს გალაკტიონ ტაბიძის ლექსის ლირიკული გმირი ფინალურ სტრიქონში?`,
+            options: [
+              `„მშობლიური მიწა მომაგებე, უცხო სტუმარი ვარ“`,
+              `„შენი ძველი მეგობარი მიცან“`,
+              `„ლურჯო მთებო, თეთრო სანატორია“`,
+              `„მომენატრა მზე სინათლის მფენი“`,
+            ],
+            correctIndex: 1,
+            explanation: `ლექსის ფინალში გალაკტიონი წერს: „მომაგებე მშობლიური მიწა, შენი ძველი მეგობარი მიცან“, რაც აფხაზეთთან დიდ ხნის, თბილ და მშობლიურ კავშირს უსვამს ხაზს.`
+          },
+          {
+            id: `1-3`,
+            mode: `mcq`,
+            source: `ლადო ასათიანი — „საქართველოში“`,
+            prompt: `ლადო ასათიანის ლექსის „საქართველოში“ მიხედვით, რატომ არ ეშინია ქართველს ბრძოლაში სიკვდილის?`,
+            options: [
+              `რადგან სიცოცხლე მისთვის უმნიშვნელოა`,
+              `რადგან სჯერა, რომ სიცოცხლე მარად გაგრძელდება და განმეორდება`,
+              `რადგან ომი ყველაზე მარტივი გზაა`,
+              `რადგან ბავშვობის მოგონებები უმძიმებს გულს`,
+            ],
+            correctIndex: 1,
+            explanation: `პოეტი წერს: „ის შეიძლება, ბრძოლაში მოკვდეს ერთი იმედით: სიცოცხლე მარად გაგრძელდეს ქვეყნად და განმეორდეს“ — ბრძოლაში დაღუპულებიც სიცოცხლის გასაგრძელებლად იღვწიან.`
+          },
+          {
+            id: `1-4`,
+            mode: `mcq`,
+            source: `ანა კალანდაძე — „საქართველოო ლამაზო“`,
+            prompt: `XIX საუკუნის რომელი ქართველი პოეტის პოემიდან („სადღეგრძელო“) არის შთაგონებული ანა კალანდაძის ლექსის მთავარი კითხვა-სტრიქონი „სხვა საქართველო სად არი?“?`,
+            options: [
+              `ნიკოლოზ ბარათაშვილის „მერანიდან“`,
+              `გრიგოლ ორბელიანის „სადღეგრძელოდან“`,
+              `ილია ჭავჭავაძის „ბაზალეთის ტბიდან“`,
+              `აკაკი წერეთლის „სულიკოდან“`,
+            ],
+            correctIndex: 1,
+            explanation: `ანა კალანდაძის ლექსის შთამაგონებელი გახდა გრიგოლ ორბელიანის პოემა „სადღეგრძელოს“ სტრიქონი „სხვა საქართველო სად არის“.`
+          },
+          {
+            id: `1-5`,
+            mode: `mcq`,
+            source: `დავით გურამიშვილი — „სწავლა მოსწავლეთა“`,
+            prompt: `დავით გურამიშვილის აზრით, რა არის სწავლის უმთავრესი მიზანი, რისთვისაც უნდა სწავლობდეს ყმაწვილი?`,
+            options: [
+              `საკუთარი თავის შეცნობა („საცნობლად თავისადაო“)`,
+              `მხოლოდ სხვათა დამარცხება`,
+              `მიწიერი ოქროსა და ქონების დაგროვება`,
+              `უცხო ქვეყნებში უმიზნოდ ხეტიალი`,
+            ],
+            correctIndex: 0,
+            explanation: `დავით გურამიშვილი გვასწავლის: „ყმაწვილი უნდა სწავლობდეს საცნობლად თავისადაო: ვინ არის, სიდამ მოსულა, სად არის, წავა სადაო?“ — ცოდნა საკუთარი „მეს“ პოვნის გზაა.`
+          },
+          {
+            id: `1-6`,
+            mode: `mcq`,
+            source: `ილია ჭავჭავაძე — „სიტყვა წინამძღვრიანთკარის სამეურნეო სკოლის გახსნაზე“`,
+            prompt: `რას ადარებს ილია ჭავჭავაძე ცოდნას, რომელიც სხვებისთვის გაზიარებით კი არ კლებულობს, არამედ პირიქით — იმატებს?`,
+            options: [
+              `დაუბერავ ქარს`,
+              `ანთებულ სანთელს`,
+              `უხორთუმო სპილოს`,
+              `ზღვის ტალღას`,
+            ],
+            correctIndex: 1,
+            explanation: `ილია ამბობს: „ცოდნა ანთებულს სანთელსა ჰგავს: ერთს სანთელზედ რომ ათასს სხვა სანთელს მოუკიდო, სანთელს იმით არც ალი დააკლდება, არც სინათლე... პირიქით, იმატებს კიდეც“.`
+          },
+          {
+            id: `1-7`,
+            mode: `mcq`,
+            source: `დავით კლდიაშვილი — „ჩემი ცხოვრების გზაზე“`,
+            prompt: `რა მტკივნეული ფაქტი მოხდა, როდესაც პატარა დავით კლდიაშვილი რუსეთის სამხედრო სასწავლებლიდან პირველად დაბრუნდა სოფელში?`,
+            options: [
+              `მას არც ერთი ქართველი წიგნი არ ჰქონდა წაკითხული`,
+              `სამშობლოს მოწყვეტილს ქართული ენა დაავიწყდა და დედას თარჯიმნის დახმარებით ელაპარაკებოდა`,
+              `მამამისმა სოფელში აღარ შეუშვა`,
+              `მხატვრობის გამო სამხედრო სასწავლებლიდან გარიცხეს`,
+            ],
+            correctIndex: 1,
+            explanation: `იმპერიული პოლიტიკა ბავშვების გარუსებას ისახავდა მიზნად; შინ დაბრუნებულ დავითს ქართული ენა დავიწყებული ჰქონდა და დედასთან თარჯიმნის დახმარებით საუბარი უწევდა.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: `პერსონაჟებისა და ციტატების ლაბირინთი`,
+        typeLabel: `დაწყვილება და შესაბამისობა`,
+        description: `დაუკავშირე პერსონაჟი ან ციტატა ზუსტ ნაწარმოებსა და ავტორს.`,
+        tasks: [
+          {
+            id: `2-1`,
+            mode: `match`,
+            source: `პერსონაჟების დაკავშირება`,
+            clueLabel: `პერსონაჟები: ნუგზარი და მისი ბებია`,
+            prompt: `რომელ ნაწარმოებში ვხვდებით მევიოლინე ნუგზარსა და მის ბებიას, რომელსაც სენ-სანსის „მომაკვდავი გედი“ უყვარს?`,
+            options: [
+              `გურამ დოჩანაშვილი — „პირველი კონცერტი“`,
+              `დავით კლდიაშვილი — „ჩემი ცხოვრების გზაზე“`,
+              `გოდერძი ჩოხელი — „ცასწავალა“`,
+              `ჭაბუა ამირეჯიბი — „დათა თუთაშხია“`,
+            ],
+            correctIndex: 0,
+            explanation: `გურამ დოჩანაშვილის მოთხრობაში „პირველი კონცერტი“ ნუგზარი დაუღალავი შრომითა და ბებიის მხარდაჭერით აღწევს ოსტატობას.`
+          },
+          {
+            id: `2-2`,
+            mode: `match`,
+            source: `ლიტერატურული ციტატა`,
+            clueLabel: `„მარჯვენს მოსჭრიდა ალუდა, სით გაუშვებდა ლელაი?“`,
+            prompt: `რომელ ლექსში არიან მოხსენიებული ვაჟა-ფშაველას პერსონაჟები — ალუდა („ალუდა ქეთელაურიდან“) და ლელა („ბახტრიონიდან“)?`,
+            options: [
+              `ანა კალანდაძე — „საქართველოო ლამაზო“`,
+              `გალაკტიონ ტაბიძე — „გამარჯობა, აფხაზეთო, შენი!“`,
+              `ლადო ასათიანი — „საქართველოში“`,
+              `აკაკი წერეთელი — „ხატის წინ“`,
+            ],
+            correctIndex: 0,
+            explanation: `ანა კალანდაძე ლექსში „საქართველოო ლამაზო“ ქართველ მწერალთა შემოქმედებასა და გმირებს — ალუდას, ლელასა და ონისეს — საქართველოს განუყოფელ ნაწილად წარმოაჩენს.`
+          },
+          {
+            id: `2-3`,
+            mode: `match`,
+            source: `პერსონაჟის წარმომავლობა`,
+            clueLabel: `პერსონაჟი: ონისე („ფიქრს დაუღლია ონისე...“) `,
+            prompt: `ანა კალანდაძის მიერ მოხსენიებული პერსონაჟი ონისე რომელი მწერლის მოთხრობიდანაა (რომლის სახელიც სახელმძღვანელოშია განმარტებული)?`,
+            options: [
+              `ალექსანდრე ყაზბეგის მოთხრობიდან`,
+              `ნიკოლოზ ბარათაშვილის „მერანიდან“`,
+              `მიხეილ ჯავახიშვილის „ათი მცნებიდან“`,
+              `სულხან-საბა ორბელიანის „მეფე და მხატვრიდან“`,
+            ],
+            correctIndex: 0,
+            explanation: `სახელმძღვანელო განმარტავს, რომ ანა კალანდაძე ლექსში იხსენებს ალექსანდრე ყაზბეგის მოთხრობის პერსონაჟ ონისეს, აგრეთვე „სულიკოს“, „მერანს“, ალუდასა და ლელას.`
+          },
+          {
+            id: `2-4`,
+            mode: `match`,
+            source: `ციტატა და ნაწარმოები`,
+            clueLabel: `„ჩემი ხატია სამშობლო, სახატე - მთელი ქვეყანა“`,
+            prompt: `რომელი ნაწარმოებიდანაა ეს სტრიქონები, რომლებიც საქართველოს სახელმწიფო ჰიმნშიც შევიდა?`,
+            options: [
+              `აკაკი წერეთელი — „ხატის წინ“`,
+              `ილია ჭავჭავაძე — „ბაზალეთის ტბა“`,
+              `ნიკო ლორთქიფანიძე — „ლიტერატურული საღამო“`,
+              `ლადო ასათიანი — „საქართველოში“`,
+            ],
+            correctIndex: 0,
+            explanation: `ეს ცნობილი სტრიქონები აკაკი წერეთლის ლექსს „ხატის წინ“ ეკუთვნის და დავით მაღრაძის ტექსტით საქართველოს სახელმწიფო ჰიმნის საფუძველი გახდა.`
+          },
+          {
+            id: `2-5`,
+            mode: `match`,
+            source: `პერსონაჟი და მწერალი`,
+            clueLabel: `პერსონაჟი: დათა თუთაშხია`,
+            prompt: `სახელმძღვანელოს III თავში („ადამიანის არჩევანი“) შესული ფრაგმენტი „დათა თუთაშხია“ რომელ ავტორს ეკუთვნის?`,
+            options: [
+              `ჭაბუა ამირეჯიბს`,
+              `გურამ დოჩანაშვილს`,
+              `გოდერძი ჩოხელს`,
+              `მიხეილ ჯავახიშვილს`,
+            ],
+            correctIndex: 0,
+            explanation: `რომანი „დათა თუთაშხია“ ჭაბუა ამირეჯიბის ნაწარმოებია და VII კლასის სახელმძღვანელოს III თავში („ადამიანის არჩევანი“) ისწავლება.`
+          },
+          {
+            id: `2-6`,
+            mode: `match`,
+            source: `ციტატის ამოცნობა`,
+            clueLabel: `„სწავლის ძირი მწარე არის, კენწეროში გატკბილდების“`,
+            prompt: `რომელი ავტორისა და ნაწარმოების სტრიქონია ეს ცნობილი სიბრძნე?`,
+            options: [
+              `დავით გურამიშვილი — „სწავლა მოსწავლეთა“`,
+              `ილია ჭავჭავაძე — „სიტყვა წინამძღვრიანთკარის სამეურნეო სკოლის გახსნაზე“`,
+              `მიხეილ ჯავახიშვილი — „ათი მცნება“`,
+              `სულხან-საბა ორბელიანი — „უგუნური მცურავი“`,
+            ],
+            correctIndex: 0,
+            explanation: `ეს სტრიქონი დავით გურამიშვილის „სწავლა მოსწავლეთა“-დანაა და სახელმძღვანელოში ნუგზარის („პირველი კონცერტი“) თავგადასავალთან შესადარებლადაცაა მოხმობილი.`
+          },
+          {
+            id: `2-7`,
+            mode: `match`,
+            source: `იგავ-არაკის პერსონაჟები`,
+            clueLabel: `პერსონაჟები: იხვი და მყვარი`,
+            prompt: `რომელმა მწერალმა შექმნა იგავ-არაკი „იხვი და მყვარი“, სადაც იხვი ფრთებისა და გონიერების წყალობით თავისუფლად მოქმედებს?`,
+            options: [
+              `სულხან-საბა ორბელიანმა`,
+              `აკაკი წერეთელმა`,
+              `გოდერძი ჩოხელმა`,
+              `დავით კლდიაშვილმა`,
+            ],
+            correctIndex: 0,
+            explanation: `„იხვი და მყვარი“ სულხან-საბა ორბელიანის იგავია; სახელმძღვანელო იხვის „ფრთებს“ დავით გურამიშვილის ბრძენის შინაგან თავისუფლებას უკავშირებს.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: `მხატვრული სახეების ოსტატი`,
+        typeLabel: `კატეგორიებად დახარისხება და შევსება`,
+        description: `ამოიცანი ეპითეტი, ლოგიკური განსაზღვრება, შედარება, მეტაფორა, გაპიროვნება, რეფრენი და რიტორიკული შეკითხვა.`,
+        tasks: [
+          {
+            id: `3-1`,
+            mode: `classify`,
+            source: `ნიკო ლორთქიფანიძე — „ლიტერატურული საღამო“`,
+            prompt: `რომელ მხატვრულ ხერხს იყენებს მწერალი, როდესაც მდინარეებს ადამიანური თვისებებით „აცოცხლებს“?`,
+            snippet: `„იწყებს მკვირცხლი რიონი; შემოსძახებს გიჟმაჟი თერგი და ბანს ეუბნება დინჯი მტკვარი“`,
+            options: [`გაპიროვნება`, `რეფრენი`, `რიტორიკული შეკითხვა`, `ლოგიკური განსაზღვრება`],
+            correctIndex: 0,
+            explanation: `გაპიროვნება (გასულიერება) არის მხატვრული ხერხი, რომლითაც საგნებსა და ბუნების მოვლენებს ადამიანური თვისებები (სიმღერა, ძახილი, ბანის თქმა) მიეწერება.`
+          },
+          {
+            id: `3-2`,
+            mode: `classify`,
+            source: `მწერლის ენა და სტილი`,
+            prompt: `რა ეწოდება მხატვრულ გამეორებას, როდესაც ნაწარმოების ყოველი აბზაცი ერთი და იმავე ფრაზით („მოუარეთ საქართველოს!“) სრულდება?`,
+            snippet: `აბზაცი 1 → „მოუარეთ საქართველოს!“ • აბზაცი 2 → „მოუარეთ საქართველოს!“`,
+            options: [`რეფრენი`, `ეპითეტი`, `შედარება`, `მემუარები`],
+            correctIndex: 0,
+            explanation: `მხატვრულ გამეორებას, რომელიც აბზაცების ან სტროფების ბოლოს მეორდება მთავარი სათქმელის გამოსაკვეთად, რეფრენი ეწოდება.`
+          },
+          {
+            id: `3-3`,
+            mode: `classify`,
+            source: `გალაკტიონ ტაბიძის თავის სავარჯიშო`,
+            prompt: `სახელმძღვანელოს წინადადებაში ხაზგასმული სიტყვა „სველი“ რომელ კატეგორიას მიეკუთვნება?`,
+            snippet: `„ქალმა **სველი** ჭურჭელი გაამშრალა.“`,
+            options: [`ლოგიკური განსაზღვრება`, `ეპითეტი`, `გაპიროვნება`, `რიტორიკული შეკითხვა`],
+            correctIndex: 0,
+            explanation: `სიტყვა „სველი“ საგნის ობიექტურ ნიშან-თვისებას აღწერს და არა ემოციურ ან პოეტურ ელფერს, ამიტომ ის ლოგიკური განსაზღვრებაა.`
+          },
+          {
+            id: `3-4`,
+            mode: `classify`,
+            source: `გალაკტიონ ტაბიძის თავის სავარჯიშო`,
+            prompt: `სახელმძღვანელოს წინადადებაში ხაზგასმული სიტყვა „მტანჯველ“ რომელ კატეგორიას მიეკუთვნება?`,
+            snippet: `„პოეტი **მტანჯველ** ფიქრებს ატანდა ქარს.“`,
+            options: [`ეპითეტი`, `ლოგიკური განსაზღვრება`, `რეფრენი`, `რიტორიკული შეკითხვა`],
+            correctIndex: 0,
+            explanation: `სიტყვა „მტანჯველ“ ფიქრებს ემოციურ, მხატვრულ ელფერს სძენს, ამიტომ ის ეპითეტია.`
+          },
+          {
+            id: `3-5`,
+            mode: `classify`,
+            source: `ილია ჭავჭავაძე — „დარწმუნების ენა“`,
+            prompt: `რა ხერხია გამოყენებული ილიას საჯარო სიტყვის ამ მონაკვეთში, რომელიც პასუხს არ მოითხოვს და მსმენელის ყურადღებას იპყრობს?`,
+            snippet: `„— მაშ რაღადა ვართ ღარიბნიო? — მკითხავთ თქვენ.“`,
+            options: [`რიტორიკული შეკითხვა`, `გაპიროვნება`, `შედარება`, `რეფრენი`],
+            correctIndex: 0,
+            explanation: `რიტორიკული შეკითხვა პასუხს არ მოითხოვს; ილია მას იყენებს მსმენელის ყურადღების დასაძაბად და პრობლემიდან გამოსავალზე (ცოდნაზე) ხიდის გასადებად.`
+          },
+          {
+            id: `3-6`,
+            mode: `classify`,
+            source: `აკაკი წერეთელი — „ხატის წინ“`,
+            prompt: `რომელი მხატვრული ხერხია გამოყენებული სანთლის აღწერისას კავშირით „ვით“?`,
+            snippet: `„მყუდროდ, უხმოდ და უძრავად დნება, **ვით მსხვერპლი დიადი**“`,
+            options: [`შედარება`, `რეფრენი`, `ლოგიკური განსაზღვრება`, `რიტორიკული შეკითხვა`],
+            correctIndex: 0,
+            explanation: `აკაკი წერეთელი სანთელს ადარებს დიად მსხვერპლს კავშირის („ვით“) გამოყენებით — ეს მხატვრული შედარებაა.`
+          },
+          {
+            id: `3-7`,
+            mode: `fill`,
+            source: `ილია ჭავჭავაძის პორტრეტი (მეტაფორა)`,
+            prompt: `შეავსე გამოტოვებული სიტყვა სახელმძღვანელოში მოცემულ მეტაფორაში ილია ჭავჭავაძის მოღვაწეობაზე:`,
+            beforeBlank: `„მისი კალამი ხან `,
+            afterBlank: ` იყო, ხანაც — მაკურნებელი მალამო.“`,
+            options: [`ხმალი`, `სარკე`, `აკვანი`, `ზღვა`],
+            correctIndex: 0,
+            explanation: `სახელმძღვანელოს მიხედვით, ილია თანამემამულეების სამართლიან კრიტიკასაც არ ერიდებოდა, ამიტომ „მისი კალამი ხან ხმალი იყო, ხანაც — მაკურნებელი მალამო“ (მეტაფორა).`
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: `ლიტერატურული დეტექტივი`,
+        typeLabel: `სიმართლე თუ მითი • ტექსტის ანალიზი`,
+        description: `გახსენი ლიტერატურული ამოცანები, განასხვავე სიმართლე მითისგან და გაიაზრე ტექსტის სიღრმე.`,
+        tasks: [
+          {
+            id: `4-1`,
+            mode: `tf`,
+            source: `ილია ჭავჭავაძე — „სიტყვა წინამძღვრიანთკარის სამეურნეო სკოლის გახსნაზე“`,
+            prompt: `სიმართლე თუ მითი: ილია ჭავჭავაძის თქმით, სანთელიც და ცოდნაც ბოლოს ჩაიწვის და უკვალოდ გაქრება.`,
+            options: [`მითი`, `სიმართლე`],
+            correctIndex: 0,
+            explanation: `ეს მითია! ილია სწორედ ამ განსხვავებას უსვამს ხაზს: სანთელი როცა იქნება ჩაიწვის და გაქრება, „ერთხელ ანთებული ცოდნა კი თავისდღეში არა“ — ის მამიდან შვილზე და შვილიშვილზე გადადის.`
+          },
+          {
+            id: `4-2`,
+            mode: `tf`,
+            source: `დავით კლდიაშვილი — „ჩემი ცხოვრების გზაზე“`,
+            prompt: `სიმართლე თუ მითი: დავით კლდიაშვილის „ჩემი ცხოვრების გზაზე“ მემუარებია, სადაც მწერალი პირველ პირში, დოკუმენტური სიზუსტით აღწერს რეალურ ამბებსა და ეპოქას.`,
+            options: [`სიმართლე`, `მითი`],
+            correctIndex: 0,
+            explanation: `სიმართლეა! მემუარები („მოგონებები“) გამოგონილი ამბისგან სწორედ დოკუმენტურობით, პირველ პირში თხრობითა და ეპოქის „სარკის“ პრინციპით განსხვავდება.`
+          },
+          {
+            id: `4-3`,
+            mode: `tf`,
+            source: `გალაკტიონ ტაბიძე — „გამარჯობა, აფხაზეთო, შენი!“`,
+            prompt: `სიმართლე თუ მითი: ლექსში „გამარჯობა, აფხაზეთო, შენი!“ პოეტი პირველად ჩადის აფხაზეთში და მისთვის უცხო მხარეს აკვირდება.`,
+            options: [`მითი`, `სიმართლე`],
+            correctIndex: 0,
+            explanation: `ეს მითია! სიტყვები „შენ იგივე პალმა“, „სად ოდესმე“, „მშობლიური“, „შენი ძველი მეგობარი მიცან“ ადასტურებს, რომ პოეტი მშობლიურ, ძვირფას მოგონებებთან დაკავშირებულ მხარეს მიმართავს.`
+          },
+          {
+            id: `4-4`,
+            mode: `mcq`,
+            source: `დარწმუნების სამკუთხედი (ილია ჭავჭავაძე)`,
+            prompt: `დეტექტიური ანალიზი: „ურმის-მკეთებელი უფრო მეტადა ღირს, ვიდრე უბრალო მუშაკაცი... იმიტომ, რომ ურმის ხელოსანი მცოდნე კაცია“. დარწმუნების სამკუთხედის რომელ სფეროს ეკუთვნის ეს არგუმენტი?`,
+            options: [`ლოგიკას`, `მხოლოდ ემოციას`, `გაპიროვნებას`, `რიტორიკულ შეკითხვას`],
+            correctIndex: 0,
+            explanation: `აქ ილია კონკრეტული ცხოვრებისეული შედარებითა და მიზეზ-შედეგობრივი მსჯელობით ასაბუთებს ცოდნის უპირატესობას, რაც დარწმუნების სამკუთხედში „ლოგიკას“ შეესაბამება.`
+          },
+          {
+            id: `4-5`,
+            mode: `mcq`,
+            source: `ნიკო ლორთქიფანიძე — „ლიტერატურული საღამო“`,
+            prompt: `რატომ უწოდებს მწერალი ბაგრატის ტაძრის ნანგრევებს „თალხით მოსილ ჭირისუფალს“, რომელიც „უხმოთ მეტყველებს“?`,
+            options: [
+              `იმიტომ, რომ XI საუკუნის დაზიანებული ძეგლი თითქოს გულშემატკივრობს ქვეყანას და მდუმარედ შეახსენებს მოვლის საჭიროებას`,
+              `იმიტომ, რომ ტაძარი ღამით არ ჩანდა`,
+              `იმიტომ, რომ ნაწარმოებში მხოლოდ ბუნების აღწერაა`,
+              `იმიტომ, რომ ტაძარი მთვარიან ღამეში არ დანგრეულა`,
+            ],
+            correctIndex: 0,
+            explanation: `ნაწარმოების დაწერის დროს ბაგრატის ტაძარი ნანგრევებად იყო ქცეული („თალხი“ — შავი სამგლოვიარო სამოსი, „ჭირისუფალი“ — გულშემატკივარი); მისი დუმილი მკითხველს პასუხისმგებლობას ახსენებს.`
+          },
+          {
+            id: `4-6`,
+            mode: `mcq`,
+            source: `დავით გურამიშვილი — „სწავლა მოსწავლეთა“`,
+            prompt: `რას გულისხმობს დავით გურამიშვილი, როდესაც უსწავლელ ადამიანს „უხორთუმო სპილოს“ ადარებს?`,
+            options: [
+              `ადამიანს შეიძლება ჰქონდეს ბუნებრივი ნიჭი და ძალა, მაგრამ ცოდნის გარეშე ვერ იყენებს მას`,
+              `სპილო ყველაზე პატარა ცხოველია`,
+              `უსწავლელი ადამიანი ყოველთვის ზარმაცია`,
+              `ცოდნა მხოლოდ ფიზიკური ძალით მოიპოვება`,
+            ],
+            correctIndex: 0,
+            explanation: `სპილო ძლიერია, მაგრამ ხორთუმის გარეშე საქმეს ვერ გააკეთებს — ასევეა ნიჭიერი ადამიანი განათლებისა და ცოდნის გარეშე.`
+          },
+          {
+            id: `4-7`,
+            mode: `tf`,
+            source: `თავი III — „ადამიანის არჩევანი“`,
+            prompt: `სიმართლე თუ მითი: „აკაკი წერეთლის „ღამურა“ და სულხან-საბა ორბელიანის „უგუნური მცურავი“ გვიჩვენებს, თუ რა საფრთხე ახლავს არასწორ, გაუაზრებელ არჩევანს.“`,
+            options: [`სიმართლე`, `მითი`],
+            correctIndex: 0,
+            explanation: `სიმართლეა! III თავში („ადამიანის არჩევანი“) ეს იგავები სწორედ პასუხისმგებლობით სავსე, გონივრული და უგუნური არჩევანის შედეგებს გვიჩვენებს.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: `სიტყვების კიდობანი`,
+        typeLabel: `ლექსიკონი და სინონიმები`,
+        description: `ამოიცანი ძველი, იშვიათი და მრავალფეროვანი ქართული სიტყვების ზუსტი მნიშვნელობა.`,
+        tasks: [
+          {
+            id: `5-1`,
+            mode: `vocab`,
+            source: `ნიკო ლორთქიფანიძე — „სიტყვების განმარტება“`,
+            word: `თალხი`,
+            context: `„ბაგრატის ტაძრის ნანგრევები, თალხით მოსილ ჭირისუფალსავით...“`,
+            prompt: `რას ნიშნავს სიტყვა „თალხი“?`,
+            options: [
+              `სამგლოვიარო შავი სამოსი`,
+              `მთის თეთრი თოვლი`,
+              `მსხვილი წვიმის წვეთი`,
+              `გალობა-სიმღერა`,
+            ],
+            correctIndex: 0,
+            explanation: `„თალხი“ სამგლოვიარო შავ სამოსს ნიშნავს, ხოლო „ჭირისუფალი“ ამ კონტექსტში გულშემატკივარს აღნიშნავს.`
+          },
+          {
+            id: `5-2`,
+            mode: `vocab`,
+            source: `სიტყვების კიდობანი — წვიმის სახელები`,
+            word: `კოკისპირული`,
+            context: `„გუშინწინ რომ კოკისპირულმა წვიმამ დაასხა...“`,
+            prompt: `როგორი წვიმაა „კოკისპირული“ და რომელი ორი სიტყვის შეერთებითაა მიღებული?`,
+            options: [
+              `ძლიერი წვიმა („კოკა“ და „პირი“ — თიხის ჭურჭლის პირიდან გადმოღვრილი ნაკადის მსგავსად)`,
+              `წვრილი, ძნელად შესამჩნევი წვიმა`,
+              `ნელი და მშვიდი დილის ნამი`,
+              `ხანმოკლე, მაგრამ უხილავი ნისლი`,
+            ],
+            correctIndex: 0,
+            explanation: `კოკა თიხის განიერპირიანი ჭურჭელია, საიდანაც სითხე მსხვილ ნაკადად გადმოდის — აქედან მოდის ძლიერი წვიმის სახელი „კოკისპირული“.`
+          },
+          {
+            id: `5-3`,
+            mode: `vocab`,
+            source: `სიტყვების კიდობანი — წვიმის სახელები`,
+            word: `ჟუჟუნა`,
+            context: `სულხან-საბა ორბელიანის „სიტყვის კონაში“ წვიმის ათზე მეტი სახეობაა განმარტებული.`,
+            prompt: `წვიმის რომელ სახეობას ეწოდება „ჟუჟუნა“?`,
+            options: [
+              `ნელი, ხანგრძლივი წვიმა`,
+              `უკიდურესად ძლიერი, დამანგრეველი წარღვნა`,
+              `უცებ მოსული თავსხმა`,
+              `ქაფიანი ღვართქაფი`,
+            ],
+            correctIndex: 0,
+            explanation: `სახელმძღვანელოს „სიტყვების კიდობანში“ განმარტებულია: ჟუჟუნა — ნელი, ხანგრძლივი წვიმა; თქორი — წვრილი, ძნელად შესამჩნევი; ჟინჟღლი — ძალიან წვრილი, ხშირი წვიმა.`
+          },
+          {
+            id: `5-4`,
+            mode: `vocab`,
+            source: `ანა კალანდაძე — „საქართველოო ლამაზო“`,
+            word: `ქორბუდა`,
+            context: `„მთაში - ტყე დანაბინდები, ტყეში - ქორბუდა ირმები...“`,
+            prompt: `როგორ ირემს უწოდებენ „ქორბუდას“?`,
+            options: [
+              `დატოტვილრქიან, მრავალტოტიანი რქების მქონე ირემს`,
+              `რქების გარეშე დარჩენილ ნუკრს`,
+              `მთის წვერზე მოსიარულე ჯიხვს`,
+              `მაღალ ბალახში დამალულ ფრინველს`,
+            ],
+            correctIndex: 0,
+            explanation: `„ქორბუდა“ ირმის დიდი, დატოტვილი რქების მხატვრული სახეა.`
+          },
+          {
+            id: `5-5`,
+            mode: `vocab`,
+            source: `ანა კალანდაძე — „საქართველოო ლამაზო“`,
+            word: `გოგმანობს`,
+            context: `„ლურჯი ბალახი მხარამდი, მწყერი გოგმანობს ბალახში...“`,
+            prompt: `რას ნიშნავს ზმნა „გოგმანობს“?`,
+            options: [
+              `მოხდენილად, ლამაზად და აუჩქარებლად დადის (რხევით მიაბიჯებს)`,
+              `სწრაფად მიფრინავს ღრუბლებში`,
+              `ჩუმად ძინავს ბუდეში`,
+              `ხმამაღლა გალობს მზის ამოსვლისას`,
+            ],
+            correctIndex: 0,
+            explanation: `„გოგმანობს“ ნიშნავს მოხდენილად, ლაღი რხევით სიარულს.`
+          },
+          {
+            id: `5-6`,
+            mode: `vocab`,
+            source: `ანა კალანდაძე — „საქართველოო ლამაზო“`,
+            word: `ბადახში`,
+            context: `„თეთნულდზე - თოვლი მარადი, ვენახზე - მზე და ბადახში...“`,
+            prompt: `რას ნიშნავს სიტყვა „ბადახში“?`,
+            options: [
+              `ძვირფას წითელ ქვას (ლალს), აქ გადატანით: ძვირფასსა და მბრწყინავს`,
+              `სამგლოვიარო შავ თავსაფარს`,
+              `მდინარის ნაპირის ქვიშას`,
+              `მტირალა ტირიფის ხეს`,
+            ],
+            correctIndex: 0,
+            explanation: `ბადახში ძვირფასი წითელი ქვაა (ლალი); ანა კალანდაძე ამ სიტყვით ვენახის მზით გამთბარ, ძვირფას სილამაზეს ხატავს.`
+          },
+          {
+            id: `5-7`,
+            mode: `vocab`,
+            source: `ანა კალანდაძე — „საქართველოო ლამაზო“`,
+            word: `ზღვაური`,
+            context: `„კლდეს მოაწყდება ზღვაური მეშვიდე ცაზე ატანილს...“`,
+            prompt: `რას აღნიშნავს სიტყვა „ზღვაური“?`,
+            options: [
+              `ზღვიდან მონაბერ ქარს`,
+              `ძლიერ წყალდიდობას — წარღვნას`,
+              `მაღალი მთის მყინვარს`,
+              `მშობლიური გემის იალქანს`,
+            ],
+            correctIndex: 0,
+            explanation: `„ზღვაური“ ზღვის მხრიდან მონაბერი ქარია.`
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: `ავტორები და ეპოქა`,
+        typeLabel: `ქრონოლოგია და ბიოგრაფია`,
+        description: `შეამოწმე ცოდნა მწერლების ცხოვრების წლებზე, ეპოქაზე, სტილსა და გამონათქვამებზე.`,
+        tasks: [
+          {
+            id: `6-1`,
+            mode: `mcq`,
+            source: `ქრონოლოგია`,
+            prompt: `ჩამოთვლილ მწერალთაგან რომელი ცხოვრობდა და მოღვაწეობდა ყველაზე ადრე — XVIII საუკუნეში?`,
+            options: [
+              `დავით გურამიშვილი (1705–1792)`,
+              `ილია ჭავჭავაძე (1837–1907)`,
+              `დავით კლდიაშვილი (1862–1931)`,
+              `ნიკო ლორთქიფანიძე (1880–1944)`,
+            ],
+            correctIndex: 0,
+            explanation: `დავით გურამიშვილი (1705–1792) XVIII საუკუნის ქართველი პოეტია, ილია ჭავჭავაძე და დავით კლდიაშვილი — XIX საუკუნის, ხოლო ნიკო ლორთქიფანიძე — XIX-XX საუკუნეების მიჯნის მწერლები.`
+          },
+          {
+            id: `6-2`,
+            mode: `mcq`,
+            source: `დავით კლდიაშვილი (1862–1931)`,
+            prompt: `რატომ უწოდეს დავით კლდიაშვილს „სევდიანი ღიმილის“ მწერალი?`,
+            options: [
+              `სასაცილოში სევდასა და ტკივილს ხედავდა, ხოლო ტკივილში — სასაცილოს`,
+              `მხოლოდ საბავშვო იუმორისტულ ლექსებს წერდა`,
+              `არასდროს უმუშავია სამხედრო სამსახურში`,
+              `მხოლოდ ბერძნული მითოლოგიის თემებზე წერდა`,
+            ],
+            correctIndex: 0,
+            explanation: `სახელმძღვანელოს მიხედვით, დავით კლდიაშვილს ჰქონდა საოცარი ნიჭი, დაენახა სასაცილო ტკივილში და სევდა — სასაცილოში; ასევე იმერულ დიალექტს ოსტატურად იყენებდა.`
+          },
+          {
+            id: `6-3`,
+            mode: `mcq`,
+            source: `ნიკო ლორთქიფანიძე (1880–1944)`,
+            prompt: `სახელმძღვანელოს ბიოგრაფიული ცნობით, რომელი მწერალი მიმართავდა თავის მოსწავლეებს „თქვენობით“ და ეუბნებოდა: „ცოტა ვისწავლოთ, მაგრამ ის ცოტა კარგად, ბეჯითად ვისწავლოთ“?`,
+            options: [
+              `ნიკო ლორთქიფანიძე`,
+              `გალაკტიონ ტაბიძე`,
+              `აკაკი წერეთელი`,
+              `ილია ჭავჭავაძე`,
+            ],
+            correctIndex: 0,
+            explanation: `ნიკო ლორთქიფანიძე ავსტრიაში მიღებული განათლების შემდეგ მოსწავლეებს გერმანულს ასწავლიდა, „თქვენობით“ მიმართავდა და ზნეობის მაგალითს აძლევდა.`
+          },
+          {
+            id: `6-4`,
+            mode: `mcq`,
+            source: `გალაკტიონ ტაბიძე (1891–1959)`,
+            prompt: `ვინ უწოდა სოფელ ჭყვიშში დაბადებულ გალაკტიონ ტაბიძეს „მარტოობის ორდენის კავალერი“?`,
+            options: [
+              `მისმა ბიძაშვილმა, პოეტმა ტიციან ტაბიძემ`,
+              `მწერალმა ნიკო ლორთქიფანიძემ`,
+              `პოეტმა ლადო ასათიანმა`,
+              `პოეტმა მუხრან მაჭავარიანმა`,
+            ],
+            correctIndex: 0,
+            explanation: `გალაკტიონის ბიძაშვილმა, დიდმა ქართველმა პოეტმა ტიციან ტაბიძემ უწოდა მას „მარტოობის ორდენის კავალერი“, ხალხმა კი სიცოცხლეშივე — „პოეტების მეფე“.`
+          },
+          {
+            id: `6-5`,
+            mode: `mcq`,
+            source: `ილია ჭავჭავაძე (1837–1907)`,
+            prompt: `რომელი სამი ფასეულობა მიაჩნდა ილია ჭავჭავაძეს წინაპართაგან დატოვებულ „სამ ღვთაებრივ საუნჯედ“?`,
+            options: [
+              `მამული, ენა, სარწმუნოება`,
+              `ზღვა, მთა და ცა`,
+              `ფული, ხმალი და ზარბაზანი`,
+              `ბავშვობა, ოცნება და სიმღერა`,
+            ],
+            correctIndex: 0,
+            explanation: `ილია ჭავჭავაძე სიტყვითა და საქმით იცავდა „სამ ღვთაებრივ საუნჯეს“ — მამულს, ენასა და სარწმუნოებას.`
+          },
+          {
+            id: `6-6`,
+            mode: `mcq`,
+            source: `ანა კალანდაძე (1924–2008)`,
+            prompt: `რამდენი წლის ასაკში დაუწერია პირველი ლექსი „ქართული პოეზიის დედოფლად“ წოდებულ ანა კალანდაძეს?`,
+            options: [
+              `11 წლისას`,
+              `24 წლისას`,
+              `19 წლისას`,
+              `30 წლისას`,
+            ],
+            correctIndex: 0,
+            explanation: `სახელმძღვანელოს მიხედვით, ანა კალანდაძეს პირველი ლექსი თერთმეტი წლისას დაუწერია; მუხრან მაჭავარიანი წერდა, რომ მისი ხმა „მშობლიური ენის სულზეა მორგებული“.`
+          },
+          {
+            id: `6-7`,
+            mode: `mcq`,
+            source: `წიგნის შესავალი — „რატომ ვკითხულობთ მხატვრულ ლიტერატურას?“`,
+            prompt: `რომელ მწერალს ეკუთვნის სახელმძღვანელოს შესავალში მოყვანილი ფრაზა: „იყო მკითხველი — ეს სასწაულია“?`,
+            options: [
+              `გურამ დოჩანაშვილს`,
+              `დავით კლდიაშვილს`,
+              `ჭაბუა ამირეჯიბს`,
+              `ნიკო ლორთქიფანიძეს`,
+            ],
+            correctIndex: 0,
+            explanation: `სახელმძღვანელოს შესავალი სწორედ გურამ დოჩანაშვილის სიტყვებით იწყება: „იყო მკითხველი — ეს სასწაულია“.`
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: `დიდი ფინალური გამოწვევა`,
+        typeLabel: `ინტეგრირებული ტესტები და ანალიზი`,
+        description: `შეაჯამე სამივე თავის ცოდნა: ლიტერატურული ხიდები, ჟანრები და კომპლექსური აზროვნება.`,
+        tasks: [
+          {
+            id: `7-1`,
+            mode: `mcq`,
+            source: `ლიტერატურული ხიდები: გურამიშვილი → ილია`,
+            prompt: `ილია ჭავჭავაძის აზრი, რომ ცოდნა სიმდიდრეა, რომელიც „საცა წავა, თან მისდევს უხარჯოდ და უბარგოდ“, დავით გურამიშვილის რომელ სწავლებას ეხმიანება?`,
+            options: [
+              `ბრძენს ცოდნა („უხილავი საუნჯე“) ყველგან თან აქვს და ვერავინ მოჰპარავს`,
+              `ბრძენს არ სჭირდება შრომა`,
+              `სწავლა მხოლოდ ფიზიკური ბარგის ტარებაა`,
+              `ცოდნა მხოლოდ ერთ სოფელში გამოდგება`,
+            ],
+            correctIndex: 0,
+            explanation: `ორივე დიდი მოაზროვნე თანხმდება, რომ ცოდნა „უხილავი საუნჯეა“, რომელიც არც იწონება ბარგად, არც იპარება და ადამიანს ყველგან თან დაჰყვება.`
+          },
+          {
+            id: `7-2`,
+            mode: `mcq`,
+            source: `ლიტერატურული ხიდები: გურამიშვილი → დოჩანაშვილი`,
+            prompt: `გურამ დოჩანაშვილის მოთხრობაში „პირველი კონცერტი“ რა იყო ნუგზარისთვის გურამიშვილისეული „მწარე ძირი“ და რა აღმოჩნდა „ტკბილი ნაყოფი“?`,
+            options: [
+              `მწარე ძირი — დამღლელი, ბეჯითი მეცადინეობა; ტკბილი ნაყოფი — წარმატებული კონცერტი და ოსტატობა`,
+              `მწარე ძირი — ბებიას სითბო; ტკბილი ნაყოფი — მეცადინეობაზე უარის თქმა`,
+              `მწარე ძირი — ვიოლინოს გატეხვა; ტკბილი ნაყოფი — სპორტი`,
+              `მწარე ძირი — კონცერტის გაუქმება; ტკბილი ნაყოფი — დუმილი`,
+            ],
+            correctIndex: 0,
+            explanation: `დაუღალავი შრომა და ყოველდღიური მეცადინეობა რთული („მწარე ძირი“) იყო, მაგრამ სწორედ ამ შრომამ მოიტანა ოსტატობისა და პირველი კონცერტის „ტკბილი ნაყოფი“.`
+          },
+          {
+            id: `7-3`,
+            mode: `mcq`,
+            source: `მოგზაურობა ციფრულ სამყაროში (მუსიკალური ქარგა)`,
+            prompt: `ნიკო ლორთქიფანიძის „ლიტერატურულ საღამოში“ რიონის, თერგისა და მტკვრის ხმების ერთ მძლავრ ჰარმონიად შეკვრას სახელმძღვანელო რომელ ქართულ ხალხურ სიმღერას ადარებს?`,
+            options: [
+              `„ჩაკრულოს“`,
+              `„სულიკოს“`,
+              `„მომაკვდავ გედს“`,
+              `„თავისუფლებას“`,
+            ],
+            correctIndex: 0,
+            explanation: `სახელმძღვანელოში სწორედ „ჩაკრულოსთან“ არის გავლებული პარალელი: იწყებს ერთი ხმა, ემატება მეორე და ბანები, ბოლოს კი სამივე მძლავრ ჰარმონიად იკვრება.`
+          },
+          {
+            id: `7-4`,
+            mode: `mcq`,
+            source: `ლიტერატურული მეგზური — ჟანრი`,
+            prompt: `სიტყვა „ლირიკული“ ბერძნული მუსიკალური საკრავისგან („lyra“) მოდის. ვინ გადმოსცემს თავის შინაგან სამყაროსა და ემოციებს პირველ პირში ლირიკულ ლექსში?`,
+            options: [
+              `ლირიკული გმირი`,
+              `თარჯიმანი`,
+              `მემუარების რედაქტორი`,
+              `რიტორიკული კითხვა`,
+            ],
+            correctIndex: 0,
+            explanation: `ლირიკული გმირი არის ის, ვინც ლირიკულ ლექსში პირადი განცდების, გრძნობებისა და განწყობილების გადმომცემია (როგორც გალაკტიონი ლექსში „გამარჯობა, აფხაზეთო, შენი!“).`
+          },
+          {
+            id: `7-5`,
+            mode: `mcq`,
+            source: `სახელმწიფო სიმბოლოები და პოეზია`,
+            prompt: `საქართველოს სახელმწიფო ჰიმნში („თავისუფლება“ — ლექსი დავით მაღრაძისა, მუსიკა ზაქარია ფალიაშვილისა, დაამუშავა იოსებ კეჭაყმაძემ) რომელი კლასიკოსის ლექსის სტრიქონებია ჩართული?`,
+            options: [
+              `აკაკი წერეთლის ლექსისა „ხატის წინ“`,
+              `ლადო ასათიანის ლექსისა „საქართველოში“`,
+              `გალაკტიონ ტაბიძის ლექსისა „გამარჯობა, აფხაზეთო, შენი!“`,
+              `დავით გურამიშვილის „სწავლა მოსწავლეთასი“`,
+            ],
+            correctIndex: 0,
+            explanation: `ჰიმნის დასაწყისი „ჩემი ხატია სამშობლო, სახატე მთელი ქვეყანა“ აკაკი წერეთლის ლექსიდან „ხატის წინ“ მომდინარეობს.`
+          },
+          {
+            id: `7-6`,
+            mode: `mcq`,
+            source: `სახელმძღვანელოს სამი თავის სტრუქტურა`,
+            prompt: `რა თანმიმდევრობით აერთიანებს VII კლასის ქართული ლიტერატურის სახელმძღვანელო თავის სამ ძირითად თემას?`,
+            options: [
+              `I. სამშობლო, უპირველეს ყოვლისა! → II. ცოდნის გზაზე → III. ადამიანის არჩევანი`,
+              `I. ადამიანის არჩევანი → II. მხატვრული სახეები → III. მემუარები`,
+              `I. ცოდნის გზაზე → II. იგავ-არაკები → III. აფხაზეთი`,
+              `I. წვიმის სახელები → II. ჰიმნი → III. კონცერტი`,
+            ],
+            correctIndex: 0,
+            explanation: `სახელმძღვანელო თანმიმდევრულად მიჰყვება სამ მთავარ საფეხურს: სამშობლოს სიყვარულს, ცოდნით საკუთარი თავის შეცნობასა და ადამიანის პასუხისმგებლიან არჩევანს.`
+          },
+          {
+            id: `7-7`,
+            mode: `mcq`,
+            source: `გალაკტიონ ტაბიძე — „დააკვირდით“`,
+            prompt: `ლექსში „გამარჯობა, აფხაზეთო, შენი!“ სტრიქონი „მომენატრა ზღვა, რომელიც შორია“ ფიზიკური მანძილის გარდა კიდევ რას შეიძლება გამოხატავდეს?`,
+            options: [
+              `შინაგანი თავისუფლებისკენ სწრაფვას, მონატრებულ ოცნებასა და სულიერ ერთიანობას`,
+              `ზღვაში ცურვის შიშს`,
+              `მხოლოდ გეოგრაფიული რუკის მასშტაბს`,
+              `აფხაზეთის დავიწყებას`,
+            ],
+            correctIndex: 0,
+            explanation: `როგორც სახელმძღვანელო გვასწავლის, გალაკტიონისთვის ზღვა სტიქიასთან მსგავსების, შინაგანი თავისუფლებისა და ბედნიერი მოგონებების სიმბოლოა.`
+          }
+        ]
+      }
+    ];
+
+    const BADGES = [
+      {
+        id: `mamulishvili`,
+        name: `მამულიშვილი`,
+        desc: `გაიარე ეტაპი 1 („ტექსტის კვალდაკვალ“) მინიმუმ 2 ვარსკვლავით (≥40 ქულა).`
+      },
+      {
+        id: `sitvis_ostati`,
+        name: `სიტყვის ოსტატი`,
+        desc: `გაიარე ეტაპი 3 ან ეტაპი 5 მინიმუმ 2 ვარსკვლავით (≥40 ქულა).`
+      },
+      {
+        id: `codnis_madziebeli`,
+        name: `ცოდნის მაძიებელი`,
+        desc: `დაასრულე მინიმუმ 4 ეტაპი და დააგროვე ჯამში ≥200 ქულა.`
+      },
+      {
+        id: `literaturis_eqsperti`,
+        name: `ლიტერატურის ექსპერტი`,
+        desc: `დაასრულე ყველა 7 ეტაპი და დააგროვე ჯამში ≥350 ქულა.`
+      }
+    ];
+
+    const LETTERS = [`ა`, `ბ`, `გ`, `დ`];
+
+    /* ================= CLIENT-SIDE IN-MEMORY STATE ONLY (NO localStorage/DB) ================= */
+    const appState = {
+      studentName: ``,
+      stageResults: {}, // stageId -> { score, stars, completed, answers: [{ taskId, selectedIndex, isCorrect }] }
+      currentStageId: null,
+      currentTaskIdx: 0,
+      sessionAnswers: [], // array of { task, selectedIndex, isCorrect }
+      activeGuideStageId: 1
+    };
+
+    /* ================= HELPERS ================= */
+    function calcStars(correctCount) {
+      if (correctCount >= 6) return 3;
+      if (correctCount >= 4) return 2;
+      if (correctCount >= 2) return 1;
+      return 0;
+    }
+
+    function getTotalScore() {
+      let sum = 0;
+      for (const s of STAGES) {
+        if (appState.stageResults[s.id]) sum += appState.stageResults[s.id].score;
+      }
+      return sum;
+    }
+
+    function getTotalStars() {
+      let sum = 0;
+      for (const s of STAGES) {
+        if (appState.stageResults[s.id]) sum += appState.stageResults[s.id].stars;
+      }
+      return sum;
+    }
+
+    function getCompletedCount() {
+      let count = 0;
+      for (const s of STAGES) {
+        if (appState.stageResults[s.id] && appState.stageResults[s.id].completed) count++;
+      }
+      return count;
+    }
+
+    function getEarnedBadgeIds() {
+      const earned = [];
+      const r1 = appState.stageResults[1];
+      const r3 = appState.stageResults[3];
+      const r5 = appState.stageResults[5];
+      const totalScore = getTotalScore();
+      const completed = getCompletedCount();
+
+      if (r1 && r1.completed && r1.stars >= 2) earned.push(`mamulishvili`);
+      if ((r3 && r3.completed && r3.stars >= 2) || (r5 && r5.completed && r5.stars >= 2)) {
+        earned.push(`sitvis_ostati`);
+      }
+      if (completed >= 4 && totalScore >= 200) earned.push(`codnis_madziebeli`);
+      if (completed === STAGES.length && totalScore >= 350) earned.push(`literaturis_eqsperti`);
+      return earned;
+    }
+
+    function getAllMistakes(scope) {
+      const list = [];
+      for (const stage of STAGES) {
+        if (scope !== `all` && stage.id !== scope) continue;
+        const res = appState.stageResults[stage.id];
+        if (!res || !res.answers) continue;
+        for (const ans of res.answers) {
+          if (!ans.isCorrect) {
+            const task = stage.tasks.find(t => t.id === ans.taskId);
+            if (task) {
+              list.push({
+                stageId: stage.id,
+                stageTitle: stage.title,
+                task: task,
+                selectedIndex: ans.selectedIndex
+              });
+            }
+          }
+        }
+      }
+      return list;
+    }
+
+    function renderStarSvg(filled, size) {
+      const s = size || 18;
+      const cls = filled ? `star-filled` : ``;
+      const fillAttr = filled ? `currentColor` : `none`;
+      return `<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fillAttr}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    }
+
+    function renderStarsRow(count, size) {
+      let html = ``;
+      for (let i = 1; i <= 3; i++) {
+        html += renderStarSvg(i <= count, size);
+      }
+      return html;
+    }
+
+    function formatPromptHtml(text) {
+      return text.replace(/\*\*(.+?)\*\*/g, `<strong>$1</strong>`);
+    }
+
+    function showOnlyView(viewId) {
+      const ids = [`view-home`, `view-play`, `view-review`, `view-guide`, `view-certificate`];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el) {
+          if (id === viewId) el.classList.remove(`hidden`);
+          else el.classList.add(`hidden`);
+        }
+      }
+      const btnHomeTop = document.getElementById(`btn-home-top`);
+      if (btnHomeTop) {
+        if (viewId === `view-home`) btnHomeTop.classList.add(`hidden`);
+        else btnHomeTop.classList.remove(`hidden`);
+      }
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    /* ================= NAME INPUT (IN-MEMORY ONLY) ================= */
+    function handleNameInput(val) {
+      appState.studentName = val.trim();
+      const homeInput = document.getElementById(`student-name-input`);
+      const certInput = document.getElementById(`cert-name-input`);
+      if (homeInput && homeInput.value !== val) homeInput.value = val;
+      if (certInput && certInput.value !== val) certInput.value = val;
+      const certDisp = document.getElementById(`cert-student-display`);
+      if (certDisp) certDisp.textContent = appState.studentName || `მოსწავლე`;
+    }
+
+    function confirmStudentName() {
+      const input = document.getElementById(`student-name-input`);
+      const msg = document.getElementById(`name-feedback-msg`);
+      if (!input || !msg) return;
+      const cleaned = input.value.trim();
+      if (!cleaned) {
+        msg.textContent = `გთხოვ, ჯერ ჩაწერე სახელი და გვარი.`;
+        msg.className = `inline-msg inline-msg--err`;
+        return;
+      }
+      appState.studentName = cleaned;
+      msg.textContent = `მოგესალმები, ${cleaned}! შენი სახელი მზადაა სერტიფიკატისთვის.`;
+      msg.className = `inline-msg inline-msg--ok`;
+    }
+
+    /* ================= HOME RENDERING ================= */
+    function renderHome() {
+      const totalScore = getTotalScore();
+      const totalStars = getTotalStars();
+      const completed = getCompletedCount();
+      const earnedBadges = getEarnedBadgeIds();
+      const mistakes = getAllMistakes(`all`);
+
+      const topScore = document.getElementById(`top-score-pill`);
+      const topStars = document.getElementById(`top-stars-pill`);
+      if (topScore) topScore.textContent = `ქულა: ${totalScore} / 490`;
+      if (topStars) topStars.textContent = `ვარსკვლავი: ${totalStars} / 21`;
+
+      const sumScore = document.getElementById(`sum-score`);
+      const sumStars = document.getElementById(`sum-stars`);
+      const sumStages = document.getElementById(`sum-stages`);
+      const sumBadges = document.getElementById(`sum-badges`);
+      const progLbl = document.getElementById(`overall-progress-label`);
+      const progBar = document.getElementById(`overall-progress-bar`);
+      const mCount = document.getElementById(`mistake-count-home`);
+
+      if (sumScore) sumScore.textContent = `${totalScore} / 490`;
+      if (sumStars) sumStars.textContent = `${totalStars} / 21`;
+      if (sumStages) sumStages.textContent = `${completed} / 7`;
+      if (sumBadges) sumBadges.textContent = `${earnedBadges.length} / 4`;
+      if (progLbl) progLbl.textContent = `${completed} / 7 ეტაპი`;
+      if (progBar) progBar.style.width = `${Math.round((completed / 7) * 100)}%`;
+      if (mCount) mCount.textContent = `${mistakes.length}`;
+
+      const badgesEl = document.getElementById(`badges-container`);
+      if (badgesEl) {
+        badgesEl.innerHTML = BADGES.map(b => {
+          const isEarned = earnedBadges.includes(b.id);
+          return `
+            <div class="badge-card ${isEarned ? `earned` : ``}">
+              <div class="badge-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"/>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                </svg>
+              </div>
+              <div>
+                <div class="badge-name">${b.name}</div>
+                <div class="badge-desc">${b.desc}</div>
+                <span class="badge-status">${isEarned ? `მოპოვებულია` : `დაბლოკილია`}</span>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const stagesEl = document.getElementById(`stages-container`);
+      if (stagesEl) {
+        stagesEl.innerHTML = STAGES.map(s => {
+          const res = appState.stageResults[s.id];
+          const stars = res ? res.stars : 0;
+          const score = res ? res.score : 0;
+          const isDone = Boolean(res && res.completed);
+          return `
+            <article class="stage-card">
+              <div style="display: grid; gap: var(--space-sm);">
+                <div class="stage-top">
+                  <span class="stage-num">ეტაპი ${s.id}</span>
+                  <div class="stars-row" aria-label="${stars} ვარსკვლავი 3-დან">${renderStarsRow(stars, 20)}</div>
+                </div>
+                <h3 class="stage-title">${s.title}</h3>
+                <span class="stage-type-tag">${s.typeLabel}</span>
+                <p class="stage-desc">${s.description}</p>
+              </div>
+              <div class="stage-foot">
+                <span class="stage-score-txt">${isDone ? `შედეგი: ${score} / 70 ქულა` : `7 დავალება • 70 ქულა`}</span>
+                <button type="button" class="btn ${isDone ? `btn-secondary` : `btn-primary`}" onclick="startStage(${s.id})">
+                  ${isDone ? `თავიდან გავლა` : `დაწყება`}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join(``);
+      }
+    }
+
+    function goHome() {
+      renderHome();
+      showOnlyView(`view-home`);
+    }
+
+    function startNextIncomplete() {
+      const next = STAGES.find(s => !appState.stageResults[s.id] || !appState.stageResults[s.id].completed);
+      startStage(next ? next.id : 1);
+    }
+
+    /* ================= STAGE PLAY LOGIC ================= */
+    function startStage(stageId) {
+      appState.currentStageId = stageId;
+      appState.currentTaskIdx = 0;
+      appState.sessionAnswers = [];
+
+      const qCard = document.getElementById(`question-container`);
+      const sumCard = document.getElementById(`stage-summary-container`);
+      if (qCard) qCard.classList.remove(`hidden`);
+      if (sumCard) sumCard.classList.add(`hidden`);
+
+      showOnlyView(`view-play`);
+      renderActiveQuestion();
+    }
+
+    function renderActiveQuestion() {
+      const stage = STAGES.find(s => s.id === appState.currentStageId);
+      if (!stage) return;
+      const task = stage.tasks[appState.currentTaskIdx];
+      if (!task) return;
+
+      const stagePill = document.getElementById(`play-stage-pill`);
+      const stageTitle = document.getElementById(`play-stage-title`);
+      const progPill = document.getElementById(`play-progress-pill`);
+      const scorePill = document.getElementById(`play-stage-score-pill`);
+      const progBar = document.getElementById(`play-progress-bar`);
+
+      const currentScore = appState.sessionAnswers.filter(a => a.isCorrect).length * 10;
+
+      if (stagePill) stagePill.textContent = `ეტაპი ${stage.id} • ${stage.typeLabel}`;
+      if (stageTitle) stageTitle.textContent = stage.title;
+      if (progPill) progPill.textContent = `დავალება ${appState.currentTaskIdx + 1} / ${stage.tasks.length}`;
+      if (scorePill) scorePill.textContent = `ქულა: ${currentScore}`;
+      if (progBar) progBar.style.width = `${Math.round(((appState.currentTaskIdx + 1) / stage.tasks.length) * 100)}%`;
+
+      const container = document.getElementById(`question-container`);
+      if (!container) return;
+
+      let extraBlock = ``;
+      if (task.mode === `match`) {
+        extraBlock = `<div class="q-context-box">🔗 <strong>დასაკავშირებელი ბარათი:</strong> ${task.clueLabel}</div>`;
+      } else if (task.mode === `classify` && task.snippet) {
+        extraBlock = `<div class="q-context-box">${formatPromptHtml(task.snippet)}</div>`;
+      } else if (task.mode === `fill`) {
+        extraBlock = `<div class="q-context-box">${task.beforeBlank}<span class="blank-slot" id="fill-blank-slot">________</span>${task.afterBlank}</div>`;
+      } else if (task.mode === `vocab`) {
+        extraBlock = `
+          <div class="q-context-box" style="display: grid; gap: var(--space-xs);">
+            <div style="font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem); font-weight: 900; color: var(--primary);">„${task.word}“</div>
+            <div style="color: var(--on-surface-variant); font-weight: 500;">${task.context}</div>
+          </div>
+        `;
+      }
+
+      let optionsHtml = ``;
+      if (task.mode === `fill` || task.mode === `classify`) {
+        optionsHtml = `
+          <div class="pills-wrap" id="options-list">
+            ${task.options.map((opt, idx) => `
+              <button type="button" class="pill-choice" data-idx="${idx}" onclick="submitAnswer(${idx})">${opt}</button>
+            `).join(``)}
+          </div>
+        `;
+      } else if (task.mode === `tf`) {
+        optionsHtml = `
+          <div class="options-grid options-grid--2col" id="options-list">
+            ${task.options.map((opt, idx) => `
+              <button type="button" class="option-btn" data-idx="${idx}" onclick="submitAnswer(${idx})">
+                <span class="option-letter">${idx === 0 ? `✓` : `✕`}</span>
+                <span>${opt}</span>
+              </button>
+            `).join(``)}
+          </div>
+        `;
+      } else {
+        optionsHtml = `
+          <div class="options-grid" id="options-list">
+            ${task.options.map((opt, idx) => `
+              <button type="button" class="option-btn" data-idx="${idx}" onclick="submitAnswer(${idx})">
+                <span class="option-letter">${LETTERS[idx] || idx + 1}</span>
+                <span>${opt}</span>
+              </button>
+            `).join(``)}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="q-badge-row">
+          <span class="q-pill">კითხვა ${appState.currentTaskIdx + 1} / ${stage.tasks.length}</span>
+          <span class="q-source">${task.source}</span>
+        </div>
+        <h3 class="q-prompt">${task.prompt}</h3>
+        ${extraBlock}
+        ${optionsHtml}
+        <div id="answer-feedback-area"></div>
+        <div class="play-footer">
+          <button type="button" class="btn btn-soft" onclick="goHome()">მთავარ გვერდზე დაბრუნება</button>
+          <button type="button" class="btn btn-primary hidden" id="btn-next-question" onclick="nextQuestion()">
+            ${appState.currentTaskIdx + 1 < stage.tasks.length ? `შემდეგი დავალება` : `ეტაპის შედეგის ნახვა`}
+          </button>
+        </div>
+      `;
+    }
+
+    function submitAnswer(selectedIdx) {
+      const stage = STAGES.find(s => s.id === appState.currentStageId);
+      if (!stage) return;
+      const task = stage.tasks[appState.currentTaskIdx];
+      if (!task) return;
+
+      // Guard double submit
+      if (appState.sessionAnswers.length > appState.currentTaskIdx) return;
+
+      const isCorrect = selectedIdx === task.correctIndex;
+      appState.sessionAnswers.push({
+        task: task,
+        taskId: task.id,
+        selectedIndex: selectedIdx,
+        isCorrect: isCorrect
+      });
+
+      const blankSlot = document.getElementById(`fill-blank-slot`);
+      if (blankSlot) {
+        blankSlot.textContent = task.options[selectedIdx];
+        blankSlot.classList.add(`filled`);
+      }
+
+      const optsContainer = document.getElementById(`options-list`);
+      if (optsContainer) {
+        const btns = optsContainer.querySelectorAll(`button`);
+        btns.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === task.correctIndex) btn.classList.add(`is-correct`);
+          else if (idx === selectedIdx && !isCorrect) btn.classList.add(`is-wrong`);
+        });
+      }
+
+      const currentScore = appState.sessionAnswers.filter(a => a.isCorrect).length * 10;
+      const scorePill = document.getElementById(`play-stage-score-pill`);
+      if (scorePill) scorePill.textContent = `ქულა: ${currentScore}`;
+
+      const fbArea = document.getElementById(`answer-feedback-area`);
+      if (fbArea) {
+        fbArea.innerHTML = `
+          <div class="feedback-box ${isCorrect ? `feedback-box--ok` : `feedback-box--err`}">
+            <div class="feedback-title">
+              ${isCorrect ? `სწორია! +10 ქულა` : `არასწორია • სწორი პასუხია: ${task.options[task.correctIndex]}`}
+            </div>
+            <div>${task.explanation}</div>
+          </div>
+        `;
+      }
+
+      const nextBtn = document.getElementById(`btn-next-question`);
+      if (nextBtn) nextBtn.classList.remove(`hidden`);
+    }
+
+    function nextQuestion() {
+      const stage = STAGES.find(s => s.id === appState.currentStageId);
+      if (!stage) return;
+
+      if (appState.currentTaskIdx + 1 < stage.tasks.length) {
+        appState.currentTaskIdx++;
+        renderActiveQuestion();
+      } else {
+        finishStage();
+      }
+    }
+
+    function finishStage() {
+      const stage = STAGES.find(s => s.id === appState.currentStageId);
+      if (!stage) return;
+
+      const correctCount = appState.sessionAnswers.filter(a => a.isCorrect).length;
+      const score = correctCount * 10;
+      const stars = calcStars(correctCount);
+
+      const prevBadges = getEarnedBadgeIds();
+      appState.stageResults[stage.id] = {
+        score: score,
+        stars: stars,
+        completed: true,
+        answers: appState.sessionAnswers.map(a => ({
+          taskId: a.taskId,
+          selectedIndex: a.selectedIndex,
+          isCorrect: a.isCorrect
+        }))
+      };
+      const newBadges = getEarnedBadgeIds().filter(id => !prevBadges.includes(id));
+
+      renderHome();
+
+      const qCard = document.getElementById(`question-container`);
+      const sumCard = document.getElementById(`stage-summary-container`);
+      if (qCard) qCard.classList.add(`hidden`);
+      if (!sumCard) return;
+      sumCard.classList.remove(`hidden`);
+
+      const wrongCount = stage.tasks.length - correctCount;
+      const hasNextStage = stage.id < STAGES.length;
+      const unlockedHtml = newBadges.length > 0
+        ? `<div class="feedback-box feedback-box--ok" style="width: 100%; max-width: 520px; text-align: left;">
+             <div class="feedback-title">ახალი სამკერდე ნიშანი გაიხსნა!</div>
+             <div>${newBadges.map(id => BADGES.find(b => b.id === id).name).join(`, `)}</div>
+           </div>`
+        : ``;
+
+      sumCard.innerHTML = `
+        <span class="kicker-pill">ეტაპი ${stage.id} დასრულებულია</span>
+        <h2 class="display-title">${stage.title}</h2>
+        <div class="big-stars" aria-label="${stars} ვარსკვლავი 3-დან">${renderStarsRow(stars, 38)}</div>
+        <div class="cert-stats">
+          <div class="cert-stat-box">
+            <div class="metric-label">ეტაპის ქულა</div>
+            <div class="metric-value">${score} / 70</div>
+          </div>
+          <div class="cert-stat-box">
+            <div class="metric-label">სწორი პასუხი</div>
+            <div class="metric-value">${correctCount} / 7</div>
+          </div>
+        </div>
+        ${unlockedHtml}
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin-top: var(--space-sm);">
+          ${wrongCount > 0 ? `<button type="button" class="btn btn-secondary" onclick="openMistakeReview(${stage.id})">შეცდომების მიმოხილვა (${wrongCount})</button>` : ``}
+          <button type="button" class="btn btn-soft" onclick="startStage(${stage.id})">ეტაპის თავიდან გავლა</button>
+          ${hasNextStage
+            ? `<button type="button" class="btn btn-primary" onclick="startStage(${stage.id + 1})">შემდეგი ეტაპი (${stage.id + 1})</button>`
+            : `<button type="button" class="btn btn-primary" onclick="openCertificate()">სერტიფიკატის ნახვა</button>`}
+          <button type="button" class="btn btn-ghost" onclick="goHome()">მთავარ გვერდზე დაბრუნება</button>
+        </div>
+      `;
+    }
+
+    /* ================= MISTAKE REVIEW ================= */
+    function openMistakeReview(scope) {
+      const mistakes = getAllMistakes(scope);
+      const sub = document.getElementById(`review-subtitle`);
+      const listEl = document.getElementById(`review-list`);
+
+      if (sub) {
+        sub.textContent = scope === `all`
+          ? `ყველა გავლილ ეტაპზე დაშვებული შეცდომები (${mistakes.length})`
+          : `ეტაპი ${scope}-ში დაშვებული შეცდომები (${mistakes.length})`;
+      }
+
+      if (listEl) {
+        if (mistakes.length === 0) {
+          listEl.innerHTML = `
+            <div class="card card--lg center-card">
+              <h3 class="section-title">შეცდომები არ მოიძებნა</h3>
+              <p style="color: var(--on-surface-variant); max-width: 50ch;">
+                ${getCompletedCount() === 0
+                  ? `ჯერ არც ერთი ეტაპი არ გაგივლია. დაიწყე თამაში და შეცდომების შემთხვევაში აქ ნახავ დეტალურ განმარტებებს.`
+                  : `ბრავო! გავლილ ეტაპებზე ყველა პასუხი სწორია.`}
+              </p>
+              <button type="button" class="btn btn-primary" onclick="startNextIncomplete()">თამაშზე დაბრუნება</button>
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = mistakes.map(m => `
+            <article class="review-item">
+              <div class="review-item-head">
+                <span>ეტაპი ${m.stageId}: ${m.stageTitle}</span>
+                <span>${m.task.source}</span>
+              </div>
+              <div style="font-weight: 800; font-size: var(--subhead-size);">${m.task.prompt}</div>
+              <div class="ans-compare">
+                <div class="ans-tag ans-tag--wrong">შენი პასუხი: ${m.task.options[m.selectedIndex]}</div>
+                <div class="ans-tag ans-tag--right">სწორი პასუხი: ${m.task.options[m.task.correctIndex]}</div>
+              </div>
+              <div style="color: var(--on-surface-variant);">${m.task.explanation}</div>
+            </article>
+          `).join(``);
+        }
+      }
+
+      showOnlyView(`view-review`);
+    }
+
+    /* ================= TEACHER GUIDE / ANSWER BANK ================= */
+    function openTeacherGuide() {
+      renderTeacherGuide(appState.activeGuideStageId || 1);
+      showOnlyView(`view-guide`);
+    }
+
+    function renderTeacherGuide(stageId) {
+      appState.activeGuideStageId = stageId;
+      const tabsEl = document.getElementById(`guide-tabs`);
+      const listEl = document.getElementById(`guide-list`);
+
+      if (tabsEl) {
+        tabsEl.innerHTML = STAGES.map(s => `
+          <button type="button" class="tab-btn ${s.id === stageId ? `active` : ``}" onclick="renderTeacherGuide(${s.id})">
+            ეტაპი ${s.id}
+          </button>
+        `).join(``);
+      }
+
+      const stage = STAGES.find(s => s.id === stageId);
+      if (listEl && stage) {
+        listEl.innerHTML = stage.tasks.map((t, idx) => `
+          <article class="review-item">
+            <div class="review-item-head">
+              <span>დავალება ${idx + 1} / 7 • ${stage.title}</span>
+              <span>${t.source}</span>
+            </div>
+            <div style="font-weight: 800; font-size: var(--subhead-size);">${t.prompt}</div>
+            ${t.snippet ? `<div class="q-context-box">${formatPromptHtml(t.snippet)}</div>` : ``}
+            ${t.word ? `<div class="q-context-box">სიტყვა: <strong>${t.word}</strong> — ${t.context}</div>` : ``}
+            ${t.clueLabel ? `<div class="q-context-box">${t.clueLabel}</div>` : ``}
+            <div class="ans-tag ans-tag--right">სწორი პასუხი: ${t.options[t.correctIndex]}</div>
+            <div style="color: var(--on-surface-variant);">${t.explanation}</div>
+          </article>
+        `).join(``);
+      }
+    }
+
+    /* ================= CERTIFICATE & PNG EXPORT ================= */
+    function openCertificate() {
+      const totalScore = getTotalScore();
+      const totalStars = getTotalStars();
+      const completed = getCompletedCount();
+      const earnedIds = getEarnedBadgeIds();
+
+      const certInput = document.getElementById(`cert-name-input`);
+      const certStudent = document.getElementById(`cert-student-display`);
+      const certScore = document.getElementById(`cert-score-display`);
+      const certStars = document.getElementById(`cert-stars-display`);
+      const certStages = document.getElementById(`cert-stages-display`);
+      const certBadges = document.getElementById(`cert-badges-display`);
+      const certDate = document.getElementById(`cert-date-display`);
+
+      if (certInput) certInput.value = appState.studentName;
+      if (certStudent) certStudent.textContent = appState.studentName || `მოსწავლე`;
+      if (certScore) certScore.textContent = `${totalScore} / 490`;
+      if (certStars) certStars.textContent = `${totalStars} / 21`;
+      if (certStages) certStages.textContent = `${completed} / 7`;
+      if (certBadges) {
+        certBadges.innerHTML = earnedIds.length > 0
+          ? earnedIds.map(id => `<span class="cert-badge-pill">${BADGES.find(b => b.id === id).name}</span>`).join(``)
+          : `<span class="cert-badge-pill">სამკერდე ნიშნები ჯერ არ არის მოპოვებული</span>`;
+      }
+      if (certDate) {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, `0`);
+        const dd = String(now.getDate()).padStart(2, `0`);
+        certDate.textContent = `გაცემის თარიღი: ${dd}.${mm}.${yyyy}`;
+      }
+
+      showOnlyView(`view-certificate`);
+    }
+
+    function printCertificate() {
+      window.print();
+    }
+
+    function downloadCertificatePng() {
+      const styles = getComputedStyle(document.documentElement);
+      const bg = styles.getPropertyValue(`--background`).trim();
+      const cardBg = styles.getPropertyValue(`--surface-container-low`).trim();
+      const ink = styles.getPropertyValue(`--on-surface`).trim();
+      const muted = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const primary = styles.getPropertyValue(`--primary`).trim();
+      const container = styles.getPropertyValue(`--primary-container`).trim();
+      const secondary = styles.getPropertyValue(`--secondary`).trim();
+
+      const canvas = document.createElement(`canvas`);
+      canvas.width = 1400;
+      canvas.height = 920;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = cardBg;
+      ctx.strokeStyle = container;
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.roundRect(60, 60, canvas.width - 120, canvas.height - 120, 40);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = `center`;
+      ctx.fillStyle = primary;
+      ctx.font = `800 28px 'Noto Sans Georgian', sans-serif`;
+      ctx.fillText(`საგანმანათლებლო მიღწევის სერტიფიკატი`, 700, 165);
+
+      ctx.fillStyle = ink;
+      ctx.font = `900 48px 'Noto Sans Georgian', sans-serif`;
+      ctx.fillText(`ქართული ლიტერატურა — VII კლასი`, 700, 240);
+
+      ctx.fillStyle = muted;
+      ctx.font = `500 24px 'Noto Sans Georgian', sans-serif`;
+      ctx.fillText(`ადასტურებს ინტერაქტიული საგანმანათლებლო თამაშის წარმატებით გავლას:`, 700, 315);
+
+      const student = appState.studentName || `მოსწავლე`;
+      ctx.fillStyle = primary;
+      ctx.font = `900 54px 'Noto Sans Georgian', sans-serif`;
+      ctx.fillText(student, 700, 410);
+
+      ctx.strokeStyle = container;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(400, 435);
+      ctx.lineTo(1000, 435);
+      ctx.stroke();
+
+      const totalScore = getTotalScore();
+      const totalStars = getTotalStars();
+      const completed = getCompletedCount();
+      const earnedNames = getEarnedBadgeIds().map(id => BADGES.find(b => b.id === id).name);
+
+      ctx.fillStyle = ink;
+      ctx.font = `800 32px 'Noto Sans Georgian', sans-serif`;
+      ctx.fillText(`ქულა: ${totalScore} / 490   •   ვარსკვლავი: ${totalStars} / 21   •   ეტაპი: ${completed} / 7`, 700, 535);
+
+      ctx.fillStyle = secondary;
+      ctx.font = `700 26px 'Noto Sans Georgian', sans-serif`;
+      const badgesLine = earnedNames.length > 0 ? `სამკერდე ნიშნები: ${earnedNames.join(` • `)}` : `სამკერდე ნიშნები: ჯერ არ არის მოპოვებული`;
+      ctx.fillText(badgesLine, 700, 625);
+
+      const now = new Date();
+      const dateStr = `${String(now.getDate()).padStart(2, `0`)}.${String(now.getMonth() + 1).padStart(2, `0`)}.${now.getFullYear()}`;
+      ctx.fillStyle = muted;
+      ctx.font = `600 22px 'Noto Sans Georgian', sans-serif`;
+      ctx.fillText(`გაცემის თარიღი: ${dateStr}`, 700, 760);
+
+      const link = document.createElement(`a`);
+      link.download = `qartuli_literatura_VII_sertifikati.png`;
+      link.href = canvas.toDataURL(`image/png`);
+      link.click();
+    }
+
+    /* ================= INIT ================= */
+    document.addEventListener(`DOMContentLoaded`, function () {
+      renderHome();
+    });
+  </script>
+</body>
+</html>
